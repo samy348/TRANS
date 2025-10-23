@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transmissions Gynécologiques - SBAR</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0e7ff 100%);
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: linear-gradient(90deg, #2563eb 0%, #4f46e5 100%);
+            color: white;
+            padding: 24px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            font-weight: bold;
+        }
+        
+        .header p {
+            color: #dbeafe;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+        
+        .user-info {
+            text-align: right;
+        }
+        
+        .logout-btn {
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 8px;
+            transition: background-color 0.3s;
+        }
+        
+        .logout-btn:hover {
+            background-color: #dc2626;
+        }
+        
+        .tabs {
+            background: white;
+            padding: 16px;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        .tab-btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            white-space: nowrap;
+            background-color: #e5e7eb;
+            color: #374151;
+            transition: all 0.3s;
+        }
+        
+        .tab-btn.active {
+            background-color: #2563eb;
+            color: white;
+            box-shadow: 0 4px 6px rgba(37, 99, 235, 0.3);
+        }
+        
+        .tab-btn:hover {
+            background-color: #d1d5db;
+        }
+        
+        .tab-btn.active:hover {
+            background-color: #1d4ed8;
+        }
+        
+        .login-screen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 16px;
+        }
+        
+        .login-box {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 25px rgba(0,0,0,0.15);
+            padding: 32px;
+            max-width: 400px;
+            width: 100%;
+        }
+        
+        .login-box h1 {
+            font-size: 28px;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 8px;
+            color: #1f2937;
+        }
+        
+        .login-box p {
+            text-align: center;
+            color: #6b7280;
+            margin-bottom: 32px;
+        }
+        
+        .form-group {
+            margin-bottom: 16px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+        
+        .btn-primary {
+            background-color: #2563eb;
+            color: white;
+            margin-bottom: 16px;
+        }
+        
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+        }
+        
+        .btn-secondary {
+            background-color: #e5e7eb;
+            color: #1f2937;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #d1d5db;
+        }
+        
+        .error {
+            background-color: #fee2e2;
+            border: 1px solid #fecaca;
+            color: #991b1b;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+        
+        .demo-hint {
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid #e5e7eb;
+            text-align: center;
+            font-size: 12px;
+            color: #6b7280;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+        
+        .add-btn {
+            background-color: #10b981;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 24px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .add-btn:hover {
+            background-color: #059669;
+            transform: scale(1.05);
+        }
+        
+        .form-card {
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-left: 4px solid #2563eb;
+        }
+        
+        .form-card h2 {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 24px;
+            color: #1f2937;
+        }
+        
+        .form-section {
+            margin-bottom: 24px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        .form-section h3 {
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 16px;
+            color: #1f2937;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+        
+        .severity-buttons {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .severity-btn {
+            padding: 8px 16px;
+            border: 2px solid #d1d5db;
+            border-radius: 8px;
+            background-color: #f3f4f6;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .severity-btn.active {
+            border-color: #2563eb;
+            background-color: #dbeafe;
+        }
+        
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            resize: vertical;
+        }
+        
+        .transmission-card {
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+        
+        .transmission-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .transmission-card.urgent {
+            border-left: 4px solid #ef4444;
+            background-color: #fef2f2;
+        }
+        
+        .transmission-card.warning {
+            border-left: 4px solid #eab308;
+            background-color: #fffbeb;
+        }
+        
+        .transmission-card.routine {
+            border-left: 4px solid #3b82f6;
+            background-color: #f0f9ff;
+        }
+        
+        .transmission-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 16px;
+        }
+        
+        .transmission-header h3 {
+            font-size: 20px;
+            font-weight: bold;
+            color: #1f2937;
+        }
+        
+        .transmission-header .meta {
+            text-align: right;
+            font-size: 12px;
+            color: #6b7280;
+        }
+        
+        .sbar-section {
+            background-color: rgba(0,0,0,0.02);
+            border-left: 2px solid #2563eb;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 4px;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 48px 24px;
+            background: white;
+            border-radius: 8px;
+        }
+        
+        .empty-state p {
+            color: #6b7280;
+            font-size: 16px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+        }
+        
+        .btn-edit, .btn-delete {
+            flex: 1;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+        
+        .btn-edit {
+            background-color: #3b82f6;
+            color: white;
+        }
+        
+        .btn-edit:hover {
+            background-color: #2563eb;
+        }
+        
+        .btn-delete {
+            background-color: #ef4444;
+            color: white;
+        }
+        
+        .btn-delete:hover {
+            background-color: #dc2626;
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="app"></div>
+
+    <script>
+        // État de l'application
+        let state = {
+            isLoggedIn: false,
+            currentUser: '',
+            activeTab: 'salle-naissance',
+            showForm: false,
+            editingId: null,
+            showRegister: false,
+            transmissions: {},
+            formData: {
+                patientName: '',
+                severity: 'routine',
+                situation: '',
+                background: '',
+                assessment: '',
+                recommendation: '',
+                fcf: '',
+                contractions: '',
+                dilatation: '',
+                station: '',
+                outcome: ''
+            }
+        };
+
+        const tabs = [
+            { id: 'salle-naissance', label: '🤰 Salle de Naissance' },
+            { id: 'pre-travail', label: '⏳ Pré Travail' },
+            { id: 'ghr', label: '🏥 GHR' },
+            { id: 'urgences', label: '🚨 Urgences' },
+            { id: 'declenchement', label: '💉 Déclenchement' }
+        ];
+
+        // Charger les données
+        function loadData() {
+            const stored = localStorage.getItem('transmissions');
+            if (stored) {
+                state.transmissions = JSON.parse(stored);
+            } else {
+                tabs.forEach(tab => {
+                    state.transmissions[tab.id] = [];
+                });
+            }
+
+            const user = localStorage.getItem('loggedInUser');
+            if (user) {
+                state.isLoggedIn = true;
+                state.currentUser = user;
+            }
+        }
+
+        // Sauvegarder les données
+        function saveData() {
+            localStorage.setItem('transmissions', JSON.stringify(state.transmissions));
+        }
+
+        // Connexion
+        function handleLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+
+            if (user) {
+                state.isLoggedIn = true;
+                state.currentUser = user.name;
+                localStorage.setItem('loggedInUser', user.name);
+                render();
+            } else {
+                alert('Email ou mot de passe incorrect');
+            }
+        }
+
+        // Inscription
+        function handleRegister() {
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const confirmPassword = document.getElementById('registerConfirm').value;
+
+            if (!name || !email || !password || !confirmPassword) {
+                alert('Remplissez tous les champs');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                alert('Les mots de passe ne correspondent pas');
+                return;
+            }
+
+            if (password.length < 6) {
+                alert('Le mot de passe doit avoir au moins 6 caractères');
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            if (users.find(u => u.email === email)) {
+                alert('Cet email est déjà utilisé');
+                return;
+            }
+
+            users.push({ name, email, password });
+            localStorage.setItem('users', JSON.stringify(users));
+            state.showRegister = false;
+            alert('✅ Compte créé ! Connectez-vous maintenant.');
+            render();
+        }
+
+        // Déconnexion
+        function handleLogout() {
+            state.isLoggedIn = false;
+            state.currentUser = '';
+            localStorage.removeItem('loggedInUser');
+            render();
+        }
+
+        // Ajouter transmission
+        function handleAddTransmission() {
+            state.showForm = true;
+            state.editingId = null;
+            state.formData = {
+                patientName: '',
+                severity: 'routine',
+                situation: '',
+                background: '',
+                assessment: '',
+                recommendation: '',
+                fcf: '',
+                contractions: '',
+                dilatation: '',
+                station: '',
+                outcome: ''
+            };
+            render();
+        }
+
+        // Sauvegarder transmission
+        function handleSaveTransmission() {
+            if (!state.formData.patientName.trim()) {
+                alert('Veuillez entrer le nom du patient');
+                return;
+            }
+
+            if (state.editingId) {
+                const index = state.transmissions[state.activeTab].findIndex(t => t.id === state.editingId);
+                state.transmissions[state.activeTab][index] = {
+                    ...state.formData,
+                    id: state.editingId
+                };
+            } else {
+                state.transmissions[state.activeTab].push({
+                    ...state.formData,
+                    id: Date.now()
+                });
+            }
+
+            saveData();
+            state.showForm = false;
+            render();
+        }
+
+        // Éditer transmission
+        function handleEditTransmission(id) {
+            const transmission = state.transmissions[state.activeTab].find(t => t.id === id);
+            state.editingId = id;
+            state.formData = { ...transmission };
+            state.showForm = true;
+            render();
+        }
+
+        // Supprimer transmission
+        function handleDeleteTransmission(id) {
+            state.transmissions[state.activeTab] = state.transmissions[state.activeTab].filter(t => t.id !== id);
+            saveData();
+            render();
+        }
+
+        // Rendu
+        function render() {
+            const app = document.getElementById('app');
+
+            if (!state.isLoggedIn) {
+                app.innerHTML = `
+                    <div class="login-screen">
+                        <div class="login-box">
+                            <h1>📋 Transmissions</h1>
+                            <p>Gynécologie - SBAR</p>
+                            
+                            ${state.showRegister ? `
+                                <div>
+                                    <h2 style="font-size: 20px; font-weight: bold; margin-bottom: 16px;">Créer un compte</h2>
+                                    <div class="form-group">
+                                        <label>Nom</label>
+                                        <input type="text" id="registerName" placeholder="Votre nom">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Email</label>
+                                        <input type="email" id="registerEmail" placeholder="Email">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Mot de passe</label>
+                                        <input type="password" id="registerPassword" placeholder="Min 6 caractères">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Confirmer mot de passe</label>
+                                        <input type="password" id="registerConfirm" placeholder="Confirmer">
+                                    </div>
+                                    <button class="btn btn-primary" onclick="handleRegister()">Créer mon compte</button>
+                                    <button class="btn btn-secondary" onclick="toggleRegister()">Retour</button>
+                                </div>
+                            ` : `
+                                <div>
+                                    <h2 style="font-size: 20px; font-weight: bold; margin-bottom: 16px;">Connexion</h2>
+                                    <div class="form-group">
+                                        <label>Email</label>
+                                        <input type="email" id="loginEmail" placeholder="Email">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Mot de passe</label>
+                                        <input type="password" id="loginPassword" placeholder="Mot de passe">
+                                    </div>
+                                    <button class="btn btn-primary" onclick="handleLogin()">Se connecter</button>
+                                    <button class="btn btn-secondary" onclick="toggleRegister()">Créer un compte</button>
+                                    <div class="demo-hint">
+                                        <strong>Test rapide :</strong><br>
+                                        Email: test@test.com<br>
+                                        Mot de passe: 123456
+                                    </div>
+                                </div>
+                            `}
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            app.innerHTML = `
+                <div class="header">
+                    <div class="header-content">
+                        <div>
+                            <h1>📋 Transmissions - SBAR</h1>
+                            <p>Communication structurée entre collègues</p>
+                        </div>
+                        <div class="user-info">
+                            <p>Connecté : <strong>${state.currentUser}</strong></p>
+                            <button class="logout-btn" onclick="handleLogout()">🚪 Déconnexion</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tabs">
+                    ${tabs.map(tab => `
+                        <button class="tab-btn ${state.activeTab === tab.id ? 'active' : ''}" 
+                                onclick="switchTab('${tab.id}')">
+                            ${tab.label}
+                        </button>
+                    `).join('')}
+                </div>
+
+                <div class="container">
+                    <button class="add-btn" onclick="handleAddTransmission()">➕ Nouvelle Transmission</button>
+
+                    ${state.showForm ? `
+                        <div class="form-card">
+                            <h2>${state.editingId ? '✏️ Modifier' : '➕ Ajouter'} - Protocole SBAR</h2>
+                            
+                            <div class="form-section">
+                                <h3>📝 Informations Patient</h3>
+                                <div class="form-row full">
+                                    <input type="text" id="patientName" placeholder="Nom du patient / N° dossier" 
+                                           value="${state.formData.patientName}"
+                                           onchange="updateForm('patientName', this.value)">
+                                </div>
+                                <div class="form-row" style="margin-top: 12px;">
+                                    <input type="date" id="admissionDate" 
+                                           value="${new Date().toISOString().split('T')[0]}"
+                                           onchange="updateForm('admissionDate', this.value)">
+                                    <input type="time" id="timestamp" 
+                                           value="${new Date().toLocaleTimeString('fr-FR')}"
+                                           onchange="updateForm('timestamp', this.value)">
+                                </div>
+                                <div style="margin-top: 16px;">
+                                    <label style="display: block; font-weight: 600; margin-bottom: 8px;">Niveau de criticité :</label>
+                                    <div class="severity-buttons">
+                                        <button class="severity-btn ${state.formData.severity === 'routine' ? 'active' : ''}" 
+                                                onclick="updateForm('severity', 'routine')">🟢 Routinier</button>
+                                        <button class="severity-btn ${state.formData.severity === 'watch' ? 'active' : ''}" 
+                                                onclick="updateForm('severity', 'watch')">🟡 À surveiller</button>
+                                        <button class="severity-btn ${state.formData.severity === 'urgent' ? 'active' : ''}" 
+                                                onclick="updateForm('severity', 'urgent')">🔴 URGENT</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <h3>🎯 SBAR</h3>
+                                <label style="display: block; font-weight: 600; margin-bottom: 8px;">S - SITUATION</label>
+                                <textarea placeholder="État actuel du patient" 
+                                          onchange="updateForm('situation', this.value)">${state.formData.situation}</textarea>
+                                
+                                <label style="display: block; font-weight: 600; margin-top: 12px; margin-bottom: 8px;">B - BACKGROUND</label>
+                                <textarea placeholder="Antécédents & contexte" 
+                                          onchange="updateForm('background', this.value)">${state.formData.background}</textarea>
+                                
+                                <label style="display: block; font-weight: 600; margin-top: 12px; margin-bottom: 8px;">A - ASSESSMENT</label>
+                                <textarea placeholder="Votre évaluation clinique" 
+                                          onchange="updateForm('assessment', this.value)">${state.formData.assessment}</textarea>
+                                
+                                <label style="display: block; font-weight: 600; margin-top: 12px; margin-bottom: 8px;">R - RECOMMENDATION</label>
+                                <textarea placeholder="Recommandations pour le collègue" 
+                                          onchange="updateForm('recommendation', this.value)">${state.formData.recommendation}</textarea>
+                            </div>
+
+                            <div class="form-section">
+                                <h3>💓 Vitals Obstétricaux</h3>
+                                <div class="form-row" style="grid-template-columns: repeat(4, 1fr);">
+                                    <div>
+                                        <input type="text" placeholder="FCF (bpm)" value="${state.formData.fcf}" 
+                                               onchange="updateForm('fcf', this.value)">
+                                    </div>
+                                    <div>
+                                        <input type="text" placeholder="Contractions" value="${state.formData.contractions}" 
+                                               onchange="updateForm('contractions', this.value)">
+                                    </div>
+                                    <div>
+                                        <input type="text" placeholder="Dilatation (cm)" value="${state.formData.dilatation}" 
+                                               onchange="updateForm('dilatation', this.value)">
+                                    </div>
+                                    <div>
+                                        <input type="text" placeholder="Station" value="${state.formData.station}" 
+                                               onchange="updateForm('station', this.value)">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-section">
+                                <label style="display: block; font-weight: 600; margin-bottom: 8px;">✓ Outcome/Issue</label>
+                                <textarea placeholder="Résultat final" 
+                                          style="background-color: #f0fdf4;"
+                                          onchange="updateForm('outcome', this.value)">${state.formData.outcome}</textarea>
+                            </div>
+
+                            <div style="display: flex; gap: 12px;">
+                                <button class="btn btn-primary" style="flex: 1;" onclick="handleSaveTransmission()">✓ Enregistrer</button>
+                                <button class="btn btn-secondary" style="flex: 1;" onclick="cancelForm()">Annuler</button>
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    <div>
+                        ${state.transmissions[state.activeTab].length === 0 ? `
+                            <div class="empty-state">
+                                <p>Aucune transmission pour le moment</p>
+                            </div>
+                        ` : state.transmissions[state.activeTab].map(t => `
+                            <div class="transmission-card ${t.severity}">
+                                <div class="transmission-header">
+                                    <div>
+                                        <h3>${t.patientName}</h3>
+                                        <p style="font-size: 14px; margin-top: 4px;">
+                                            ${t.severity === 'urgent' ? '🔴 URGENT' : t.severity === 'watch' ? '🟡 À SURVEILLER' : '🟢 ROUTINIER'}
+                                        </p>
+                                    </div>
+                                </div>
+                                
+                                ${t.situation ? `<div class="sbar-section"><strong>S :</strong> ${t.situation}</div>` : ''}
+                                ${t.background ? `<div class="sbar-section"><strong>B :</strong> ${t.background}</div>` : ''}
+                                ${t.assessment ? `<div class="sbar-section"><strong>A :</strong> ${t.assessment}</div>` : ''}
+                                ${t.recommendation ? `<div class="sbar-section"><strong>R :</strong> ${t.recommendation}</div>` : ''}
+                                
+                                ${t.fcf ? `<div class="sbar-section">💓 FCF: ${t.fcf} | Contractions: ${t.contractions} | Dilatation: ${t.dilatation}cm</div>` : ''}
+                                
+                                ${t.outcome ? `<div class="sbar-section" style="background-color: #f0fdf4; border-left-color: #10b981;"><strong>✓ OUTCOME :</strong> ${t.outcome}</div>` : ''}
+                                
+                                <div class="action-buttons">
+                                    <button class="btn-edit" onclick="handleEditTransmission(${t.id})">✏️ Modifier</button>
+                                    <button class="btn-delete" onclick="handleDeleteTransmission(${t.id})">🗑️ Supprimer</button>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Fonctions utilitaires
+        function switchTab(tabId) {
+            state.activeTab = tabId;
+            render();
+        }
+
+        function toggleRegister() {
+            state.showRegister = !state.showRegister;
+            render();
+        }
+
+        function cancelForm() {
+            state.showForm = false;
+            render();
+        }
+
+        function updateForm(field, value) {
+            state.formData[field] = value;
+        }
+
+        // Initialiser
+        loadData();
+        render();
+    </script>
+</body>
+</html>
